@@ -1,5 +1,7 @@
 # PokeEarth
 
+**[▶ Live demo](https://jacobparkk.github.io/PokeEarth/)**
+
 An interactive, Google Earth-style explorer for the Pokémon world. Start on a bird's-eye region map, click a landmark, and dive down into a first-person, street-level 3D scene.
 
 > Fan project. Not affiliated with Nintendo, Game Freak, Creatures Inc. or The Pokémon Company. Ship only audio and art you have the rights to use.
@@ -46,3 +48,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the file tree, state machine and ho
 | Hover or Tab to a pin | Preview card |
 | Click a gold pin (tap twice on touch) | Drop in to street view |
 | Esc (in street view) | Return to the region map |
+
+## Deployment
+
+Pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy-pages.yml`. The workflow builds a static export with `STATIC_EXPORT=true` and `NEXT_PUBLIC_BASE_PATH=/PokeEarth`. `src/lib/assetPath.ts` adds that prefix to audio and model URLs. Local `npm run dev` is unaffected.

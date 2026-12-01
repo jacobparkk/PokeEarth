@@ -4,6 +4,7 @@ import { Component, Suspense, useMemo, type ErrorInfo, type ReactNode } from "re
 import { useGLTF } from "@react-three/drei";
 import { MathUtils, type Mesh } from "three";
 import type { ModelSlot as ModelSlotConfig } from "@/types/world";
+import { assetPath } from "@/lib/assetPath";
 
 interface ModelSlotProps {
   slot: ModelSlotConfig;
@@ -40,7 +41,7 @@ export function ModelSlot({ slot, fallback }: ModelSlotProps) {
 }
 
 function GltfModel({ url, castShadow, receiveShadow }: { url: string; castShadow: boolean; receiveShadow: boolean }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTF(assetPath(url));
   const instance = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((o) => {

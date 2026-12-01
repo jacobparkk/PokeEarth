@@ -1,5 +1,6 @@
 import { Howl, Howler } from "howler";
 import type { AmbientLayer, AudioTrackRef, Vec3 } from "@/types/world";
+import { assetPath } from "@/lib/assetPath";
 
 interface Voice {
   key: string;
@@ -141,7 +142,7 @@ export class AudioManager {
   private createVoice(key: string, src: readonly string[], loop: boolean, target: number): Voice | null {
     if (src.length === 0) return null;
     const howl = new Howl({
-      src: [...src],
+      src: src.map(assetPath),
       loop,
       volume: 0,
       preload: true,
